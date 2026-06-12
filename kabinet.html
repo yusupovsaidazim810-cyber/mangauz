@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>MangaUZ — Shaxsiy Kabinet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Nunito:wght@400;600;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="kabinet.css" />
+    <link rel="stylesheet" href="index.html">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+        <a href="index.html" class="tb-logo"><span class="lj">マンガ</span><span class="lu">MangaUZ</span></a>
+        <div class="tb-center">Shaxsiy Kabinet</div>
+        <div class="tb-right">
+            <div style="display:flex;align-items:center;gap:.5rem">
+                <div class="uc-avatar" id="tbAvatar"
+                    style="width:32px;height:32px;font-size:.95rem;border:none;box-shadow:none">?</div>
+                <span style="font-weight:700;font-size:.88rem" id="tbName">—</span>
+            </div>
+            <button class="btn-icon theme-btn" id="themeBtn">🌙</button>
+            <button class="btn btn-g btn-sm" id="logoutBtnTop">🚪 Chiqish</button>
+            <a href="./index .html" class="btn btn-g btn-sm">← Saytga qaytish</a>
+        </div>
+    </header>
+
+    <div class="kab-wrap">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <!-- User card -->
+            <div class="user-card">
+                <div class="uc-avatar" id="ucAvatar">?</div>
+                <div class="uc-name" id="ucName">—</div>
+                <div class="uc-email" id="ucEmail">—</div>
+                <div class="uc-level" id="ucLevel">🌟 Oddiy a'zo</div>
+                <div class="uc-stats">
+                    <div>
+                        <div class="uc-s-num" id="ucSOrders">0</div>
+                        <div class="uc-s-lbl">Buyurtma</div>
+                    </div>
+                    <div>
+                        <div class="uc-s-num" id="ucSWl">0</div>
+                        <div class="uc-s-lbl">Sevimli</div>
+                    </div>
+                    <div>
+                        <div class="uc-s-num" id="ucSSpent">0</div>
+                        <div class="uc-s-lbl">so'm</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nav -->
+            <nav class="sidebar-nav">
+                <div class="sn-item" data-tab="overview">
+                    <div class="sn-icon">🏠</div>Umumiy
+                </div>
+                <div class="sn-item" data-tab="orders">
+                    <div class="sn-icon">📦</div>Buyurtmalarim<span class="sn-badge" id="snBadgeOrders"
+                        style="display:none">0</span>
+                </div>
+                <div class="sn-item" data-tab="wishlist">
+                    <div class="sn-icon">❤️</div>Sevimlilar<span class="sn-badge" id="snBadgeWl"
+                        style="display:none">0</span>
+                </div>
+                <div class="sn-item" data-tab="profile">
+                    <div class="sn-icon">👤</div>Profil
+                </div>
+                <div class="sn-item" data-tab="settings">
+                    <div class="sn-icon">⚙️</div>Sozlamalar
+                </div>
+            </nav>
+            <button class="sidebar-logout" id="logoutBtn">🚪 Hisobdan chiqish</button>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="kab-main">
+
+            <!-- ── OVERVIEW ── -->
+            <div class="tab-panel" id="kp-overview">
+                <div class="sec-header">
+                    <div>
+                        <div class="sec-title">👋 Xush kelibsiz, <span id="ovName">—</span>!</div>
+                        <div class="sec-sub">Shaxsiy kabinetingizga xush kelibsiz</div>
+                    </div>
+                    <a href="./index .html#store" class="btn btn-p">🛒 Do'konga o'tish</a>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="sb-icon">📦</div>
+                        <div class="sb-num" id="ovOrders">0</div>
+                        <div class="sb-lbl">Jami buyurtma</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="sb-icon">⏳</div>
+                        <div class="sb-num" id="ovPending">0</div>
+                        <div class="sb-lbl">Jarayonda</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="sb-icon">✅</div>
+                        <div class="sb-num" id="ovDelivered">0</div>
+                        <div class="sb-lbl">Yetkazildi</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="sb-icon">❤️</div>
+                        <div class="sb-num" id="ovWishlist">0</div>
+                        <div class="sb-lbl">Sevimlilar</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🕐 So'nggi faoliyat</div>
+                    <div class="activity-list" id="activityList"></div>
+                </div>
+            </div>
+
+            <!-- ── ORDERS ── -->
+            <div class="tab-panel" id="kp-orders">
+                <div class="sec-header">
+                    <div>
+                        <div class="sec-title">📦 Buyurtmalarim</div>
+                        <div class="sec-sub">Barcha buyurtmalaringiz</div>
+                    </div>
+                </div>
+                <div class="orders-filter">
+                    <button class="of-btn active" data-of="all">Barchasi</button>
+                    <button class="of-btn" data-of="pending">⏳ Jarayonda</button>
+                    <button class="of-btn" data-of="confirmed">🟢 Tasdiqlandi</button>
+                    <button class="of-btn" data-of="delivered">✅ Yetkazildi</button>
+                </div>
+                <div id="ordersList"></div>
+            </div>
+
+            <!-- ── WISHLIST ── -->
+            <div class="tab-panel" id="kp-wishlist">
+                <div class="sec-header">
+                    <div>
+                        <div class="sec-title">❤️ Sevimlilar</div>
+                        <div class="sec-sub">Saqlangan kitoblaringiz</div>
+                    </div>
+                </div>
+                <div class="wl-grid" id="wishlistGrid"></div>
+            </div>
+
+            <!-- ── PROFILE ── -->
+            <div class="tab-panel" id="kp-profile">
+                <div class="sec-header">
+                    <div class="sec-title">👤 Profil</div>
+                </div>
+                <div class="profile-wrap">
+                    <!-- Personal info -->
+                    <div class="card">
+                        <div class="card-title">📋 Shaxsiy ma'lumotlar</div>
+                        <div class="card-body">
+                            <div class="form-grid" style="margin-bottom:1rem">
+                                <div class="f-group"><label class="f-label">Ism</label><input type="text" id="pf-name"
+                                        class="f-input" placeholder="Ismingiz" /></div>
+                                <div class="f-group"><label class="f-label">Familiya</label><input type="text"
+                                        id="pf-surname" class="f-input" placeholder="Familiyangiz" /></div>
+                                <div class="f-group"><label class="f-label">Email</label><input type="email"
+                                        id="pf-email" class="f-input" readonly /></div>
+                                <div class="f-group"><label class="f-label">Telefon</label><input type="tel"
+                                        id="pf-phone" class="f-input" placeholder="+998 90 000 00 00" /></div>
+                                <div class="f-group form-full"><label class="f-label">Yetkazib berish
+                                        manzili</label><input type="text" id="pf-address" class="f-input"
+                                        placeholder="Shahar, tuman, ko'cha, uy" /></div>
+                                <div class="f-group form-full"><label class="f-label">Bio</label><textarea id="pf-bio"
+                                        class="f-textarea" placeholder="O'zingiz haqingizda..."></textarea></div>
+                            </div>
+                            <button class="btn btn-p" id="saveProfileBtn">💾 Saqlash</button>
+                            <div class="form-success" id="profileSaved">✅ Profil muvaffaqiyatli yangilandi!</div>
+                        </div>
+                    </div>
+                    <!-- Change password -->
+                    <div class="card">
+                        <div class="card-title">🔒 Parolni o'zgartirish</div>
+                        <div class="card-body">
+                            <div class="form-grid">
+                                <div class="f-group">
+                                    <label class="f-label">Eski parol</label>
+                                    <div class="pass-wrap">
+                                        <input type="password" id="pf-old-pass" class="f-input"
+                                            placeholder="Joriy parol" />
+                                        <button type="button" class="pass-eye"
+                                            onclick="togglePass('pf-old-pass',this)">👁</button>
+                                    </div>
+                                </div>
+                                <div></div>
+                                <div class="f-group">
+                                    <label class="f-label">Yangi parol</label>
+                                    <div class="pass-wrap">
+                                        <input type="password" id="pf-new-pass" class="f-input"
+                                            placeholder="Kamida 6 ta belgi" />
+                                        <button type="button" class="pass-eye"
+                                            onclick="togglePass('pf-new-pass',this)">👁</button>
+                                    </div>
+                                    <div class="ps-row">
+                                        <div class="ps-bar">
+                                            <div class="ps-fill" id="psFill"></div>
+                                        </div><span class="ps-lbl" id="psLabel"></span>
+                                    </div>
+                                </div>
+                                <div class="f-group">
+                                    <label class="f-label">Yangi parolni tasdiqlang</label>
+                                    <div class="pass-wrap">
+                                        <input type="password" id="pf-new-pass2" class="f-input"
+                                            placeholder="Takrorlang" />
+                                        <button type="button" class="pass-eye"
+                                            onclick="togglePass('pf-new-pass2',this)">👁</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-g" id="changePassBtn" style="margin-top:1rem">🔒 Parolni
+                                o'zgartirish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── SETTINGS ── -->
+            <div class="tab-panel" id="kp-settings">
+                <div class="sec-header">
+                    <div class="sec-title">⚙️ Sozlamalar</div>
+                </div>
+                <div class="sett-section">
+                    <div class="sett-title">Bildirishnomalar</div>
+                    <div class="sett-row">
+                        <div class="sr-i">
+                            <h4>📧 Email bildirishnoma</h4>
+                            <p>Yangi aksiyalar va kitoblar haqida</p>
+                        </div><button class="toggle on" onclick="this.classList.toggle('on')"></button>
+                    </div>
+                    <div class="sett-row">
+                        <div class="sr-i">
+                            <h4>📱 SMS bildirishnoma</h4>
+                            <p>Buyurtma holati o'zgarganda</p>
+                        </div><button class="toggle on" onclick="this.classList.toggle('on')"></button>
+                    </div>
+                    <div class="sett-row">
+                        <div class="sr-i">
+                            <h4>🔔 Aksiya xabarlari</h4>
+                            <p>Chegirma va yangi mahsulotlar</p>
+                        </div><button class="toggle" onclick="this.classList.toggle('on')"></button>
+                    </div>
+                </div>
+                <div class="sett-section">
+                    <div class="sett-title">Ko'rinish</div>
+                    <div class="sett-row">
+                        <div class="sr-i">
+                            <h4>🌙 Qorong'u rejim</h4>
+                            <p>Sayt ko'rinishini o'zgartirish</p>
+                        </div>
+                        <button class="toggle on" id="themeToggleSett"
+                            onclick="toggleTheme();this.classList.toggle('on')"></button>
+                    </div>
+                    <div class="sett-row">
+                        <div class="sr-i">
+                            <h4>📍 Manzilni saqlash</h4>
+                            <p>Keyingi buyurtmalarda avtomatik to'ldirish</p>
+                        </div><button class="toggle on" onclick="this.classList.toggle('on')"></button>
+                    </div>
+                </div>
+                <div class="sett-section">
+                    <div class="sett-title">Xavfsizlik</div>
+                    <div class="sett-row">
+                        <div class="sr-i">
+                            <h4>🔐 Ikki bosqichli tasdiqlash</h4>
+                            <p>SMS orqali tizimga kirish tasdiqlash</p>
+                        </div><button class="toggle" onclick="this.classList.toggle('on')"></button>
+                    </div>
+                </div>
+                <div class="danger-zone">
+                    <div class="dz-title">⚠️ Xavfli zona</div>
+                    <div class="dz-row">
+                        <div class="dz-i">
+                            <h4>Hisobni o'chirish</h4>
+                            <p>Barcha ma'lumotlar butunlay o'chiriladi</p>
+                        </div>
+                        <button class="btn btn-d btn-sm" id="deleteAccountBtn">O'chirish</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="toast" id="kToast"></div>
+    <script src="kabinet.js"></script>
+</body>
+
+</html>

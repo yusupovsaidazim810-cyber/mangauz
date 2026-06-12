@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>MangaUZ — O'zbekistondagi №1 Manga Do'koni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Nunito:wght@400;600;700;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style .css" />
+  <link rel="stylesheet" href="kabinet.html">
+</head>
+
+<body>
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <span>M</span><span>A</span><span>N</span><span>G</span><span>A</span><span>U</span><span>Z</span>
+    </div>
+    <div class="loader-bar">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-logo"><span class="logo-jp">マンガ</span><span class="logo-uz">MangaUZ</span></div>
+    <nav class="nav-links">
+      <a href="#home" class="nav-link active" data-page="home">Bosh sahifa</a>
+      <a href="#aksiyalar" class="nav-link" data-page="aksiyalar">Aksiyalar</a>
+      <a href="#catalog" class="nav-link" data-page="catalog">Katalog</a>
+      <a href="#store" class="nav-link" data-page="store">Do'kon</a>
+      <a href="#gallery" class="nav-link" data-page="gallery">Galereya</a>
+      <a href="#blog" class="nav-link" data-page="blog">Blog</a>
+      <a href="#partners" class="nav-link" data-page="partners">Hamkorlar</a>
+      <a href="#location" class="nav-link" data-page="location">Lokatsiya</a>
+      <a href="#contact" class="nav-link" data-page="contact">Aloqa</a>
+    </nav>
+    <div class="nav-actions">
+      <!-- Wishlist -->
+      <button class="btn-icon" id="wishlistNavBtn" title="Sevimlilar">
+        ❤️<span class="badge-count" id="wishlistCount">0</span>
+      </button>
+      <!-- Cart -->
+      <button class="btn-icon" id="cartBtn" title="Savatcha">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+      <!-- Dark/Light mode -->
+      <button class="btn-theme" id="themeToggleBtn" title="Rejimni o'zgartirish">🌙</button>
+      <!-- AUTH: logged out -->
+      <div id="navAuthGuest">
+        <button class="btn-user" id="openAuthBtn">🔑 Kirish</button>
+      </div>
+      <!-- AUTH: logged in -->
+      <div id="navAuthUser" style="display:none">
+        <button class="btn-user" id="openKabinetBtn" onclick="window.location.href='kabinet.html'">
+          <div class="avatar" id="navAvatar">?</div>
+          <span class="uname" id="navUsername"></span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+      <button class="btn-menu" id="menuBtn"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home">🏠 Bosh sahifa</a>
+    <a href="#aksiyalar">🔥 Aksiyalar</a>
+    <a href="#catalog">📚 Katalog</a>
+    <a href="#store">🛒 Do'kon</a>
+    <a href="#gallery">🖼️ Galereya</a>
+    <a href="#blog">📝 Blog</a>
+    <a href="#partners">🤝 Hamkorlar</a>
+    <a href="#location">📍 Lokatsiya</a>
+    <a href="#contact">📞 Aloqa</a>
+    <a href="#" id="mobileAuthLink">🔑 Kirish</a>
+    <button class="mobile-theme-btn" id="mobileThemeBtn">🌙 Qorong'u rejim</button>
+  </div>
+
+  <!-- ======= PAGE 1: HERO ======= -->
+  <section class="page" id="home">
+    <div class="hc hc1"></div>
+    <div class="hc hc2"></div>
+    <div class="hc hc3"></div>
+    <div class="hero-dots"></div>
+    <div class="hero-content">
+
+      <h1 class="hero-title reveal">Manga olamiga<br /><span class="highlight">xush kelibsiz!</span></h1>
+      <p class="hero-sub reveal">500+ sarlavha · O'zbek tilida · 24 soat yetkazib berish</p>
+      <div class="hero-btns reveal">
+        <a href="#store" class="btn-primary">🛒 Do'konni ko'rish</a>
+        <a href="#catalog" class="btn-outline">📚 Katalog</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num" data-target="500">0</span>+<p>Sarlavha</p>
+        </div>
+        <div class="stat"><span class="stat-num" data-target="15000">0</span>+<p>Xaridor</p>
+        </div>
+        <div class="stat"><span class="stat-num" data-target="99">0</span>%<p>Mamnun</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="manga-stack">
+        <div class="manga-card mc1 reveal">
+          <div class="manga-cover" style="background:linear-gradient(135deg,#ff6b35,#f7931e)">
+            <div class="mc-deco">⚓</div>
+            <div class="mc-title">ONE PIECE</div>
+            <div class="mc-vol">Vol. 106</div>
+          </div>
+        </div>
+        <div class="manga-card mc2 reveal">
+          <div class="manga-cover" style="background:linear-gradient(135deg,#1a1a2e,#3a3a7e)">
+            <div class="mc-deco">🌀</div>
+            <div class="mc-title">JUJUTSU KAISEN</div>
+            <div class="mc-vol">Vol. 24</div>
+          </div>
+        </div>
+        <div class="manga-card mc3 reveal">
+          <div class="manga-cover" style="background:linear-gradient(135deg,#c94b4b,#4b134f)">
+            <div class="mc-deco">⚔️</div>
+            <div class="mc-title">DEMON SLAYER</div>
+            <div class="mc-vol">Vol. 23</div>
+          </div>
+        </div>
+        <div class="manga-card mc4 reveal">
+          <div class="manga-cover" style="background:linear-gradient(135deg,#11998e,#38ef7d)">
+            <div class="mc-deco">💥</div>
+            <div class="mc-title">MHA</div>
+            <div class="mc-vol">Vol. 40</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint"><span>Pastga suring</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- ======= PAGE 2: ABOUT ======= -->
+  <section class="page page-light" id="about">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">Biz haqimizda</div>
+        <h2 class="section-title reveal">Manga sevuvchilar <span class="highlight">uchun</span>,<br />manga sevuvchilar
+          <span class="highlight">tomonidan</span>
+        </h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-img reveal">
+          <div class="about-illustration">
+            <div class="ai-blob"></div>
+            <div class="ai-content">
+              <div class="ai-icon">📚</div>
+              <div class="ai-text">2019 yildan beri</div>
+              <div class="ai-line"></div>
+              <div class="ai-stat">6 yil tajriba</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="about-item reveal">
+            <div class="ab-icon">🎯</div>
+            <div>
+              <h3>Bizning missiya</h3>
+              <p>O'zbekistonda manga madaniyatini rivojlantirish va har bir manga muxlisiga sifatli kitoblarni qulay
+                narxda taqdim etish.</p>
+            </div>
+          </div>
+          <div class="about-item reveal">
+            <div class="ab-icon">🚀</div>
+            <div>
+              <h3>Nima uchun biz?</h3>
+              <p>Rasmiy litsenziyalangan kitoblar, tez yetkazib berish, va o'zbek tilidagi birinchi ixtisoslashgan manga
+                do'koni.</p>
+            </div>
+          </div>
+          <div class="about-item reveal">
+            <div class="ab-icon">❤️</div>
+            <div>
+              <h3>Jamoamiz</h3>
+              <p>20 nafar manga ishqibozi bilan ishlaymiz. Har birimiz manga bo'yicha chuqur bilimga egamiz.</p>
+            </div>
+          </div>
+          <div class="about-item reveal">
+            <div class="ab-icon">🏆</div>
+            <div>
+              <h3>Yutuqlarimiz</h3>
+              <p>2023 yilning eng yaxshi internet do'koni mukofoti. 15,000+ mamnun mijoz va 500+ noyob sarlavha.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PAGE 3: FEATURES ======= -->
+  <section class="page" id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">Afzalliklarimiz</div>
+        <h2 class="section-title reveal">Nima uchun <span class="highlight">MangaUZ</span>?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="fc-icon">🚚</div>
+          <h3>Tez Yetkazib Berish</h3>
+          <p>Toshkent bo'ylab 24 soat, viloyatlarga 2–3 kun ichida yetkazib beramiz.</p>
+          <div class="fc-tag">Bepul · 150,000 so'mdan</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon">✅</div>
+          <h3>100% Original</h3>
+          <p>Faqat rasmiy nashriyotlardan litsenziyalangan, original va sifatli kitoblar.</p>
+          <div class="fc-tag">Kafolat beramiz</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon">🌏</div>
+          <h3>O'zbek tilida</h3>
+          <p>Ko'plab manga sarlavhalari O'zbek tilida mavjud — bu bizning asosiy ustunligimiz.</p>
+          <div class="fc-tag">300+ sarlavha UZ tilida</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon">💳</div>
+          <h3>Qulay To'lov</h3>
+          <p>Payme, Click, Uzcard, Humo, naqd pul — istalgan usulda to'lang.</p>
+          <div class="fc-tag">6 ta to'lov usuli</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon">🔄</div>
+          <h3>Qaytarish Kafolati</h3>
+          <p>Kitob sifatidan norozi bo'lsangiz, 7 kun ichida qaytarib olamiz.</p>
+          <div class="fc-tag">7 kunlik kafolat</div>
+        </div>
+        <div class="feature-card reveal">
+          <div class="fc-icon">🎁</div>
+          <h3>Sovg'alar & Aksiyalar</h3>
+          <p>Doimiy mijozlar uchun maxsus chegirmalar va eksklyuziv manga aksessuarlari.</p>
+          <div class="fc-tag">Har hafta yangi aksiya</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PAGE 4: CATALOG ======= -->
+  <section class="page page-light" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">Katalog</div>
+        <h2 class="section-title reveal">Barcha <span class="highlight">Janrlar</span></h2>
+        <p class="section-sub reveal">👆 Janrga bosing — ichidagi kitoblarni ko'ring!</p>
+      </div>
+      <div class="genres-grid" id="genresGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======= PAGE 5: STORE ======= -->
+  <section class="page" id="store">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">Do'kon</div>
+        <h2 class="section-title reveal">Barcha <span class="highlight">Kitoblar</span></h2>
+      </div>
+      <div class="store-filters reveal">
+        <button class="filter-btn active" data-filter="all">Barchasi</button>
+        <button class="filter-btn" data-filter="new">✨ Yangi</button>
+        <button class="filter-btn" data-filter="bestseller">🔥 Bestseller</button>
+        <button class="filter-btn" data-filter="sale">🏷️ Chegirma</button>
+        <button class="filter-btn" data-filter="uz">🇺🇿 O'zbekcha</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======= PAGE 6: REVIEWS ======= -->
+  <section class="page page-light" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">Fikrlar</div>
+        <h2 class="section-title reveal">Mijozlarimiz <span class="highlight">nima deydi?</span></h2>
+      </div>
+      <div class="reviews-track-wrap">
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PAGE 7: CONTACT ======= -->
+  <section class="page" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">Aloqa</div>
+        <h2 class="section-title reveal">Biz bilan <span class="highlight">bog'laning</span></h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="ci-card reveal">
+            <div class="ci-icon">📍</div>
+            <div>
+              <h4>Manzil</h4>
+              <p>Toshkent sh., Chilonzor t., Bunyodkor ko'ch. 12</p>
+            </div>
+          </div>
+          <div class="ci-card reveal">
+            <div class="ci-icon">📞</div>
+            <div>
+              <h4>Telefon</h4>
+              <p>+998 90 123 45 67</p>
+            </div>
+          </div>
+          <div class="ci-card reveal">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <p>info@mangauz.uz</p>
+            </div>
+          </div>
+          <div class="ci-card reveal">
+            <div class="ci-icon">🕐</div>
+            <div>
+              <h4>Ish vaqti</h4>
+              <p>Dush–Shan: 9:00–21:00</p>
+            </div>
+          </div>
+          <div class="social-links reveal">
+            <a href="#" class="social-btn">📱 Telegram</a>
+            <a href="#" class="social-btn">📸 Instagram</a>
+            <a href="#" class="social-btn">▶️ YouTube</a>
+          </div>
+        </div>
+        <div class="contact-form reveal">
+          <h3>Xabar yuboring</h3>
+          <div class="form-row">
+            <div class="form-group"><input type="text" id="cf-name" placeholder="Ismingiz *" class="form-input" /></div>
+            <div class="form-group"><input type="tel" id="cf-phone" placeholder="Telefon *" class="form-input" /></div>
+          </div>
+          <div class="form-group"><input type="email" id="cf-email" placeholder="Email manzilingiz"
+              class="form-input" /></div>
+          <div class="form-group"><textarea id="cf-msg" placeholder="Xabaringiz..."
+              class="form-input form-textarea"></textarea></div>
+          <button class="btn-primary btn-full" id="sendBtn">Yuborish →</button>
+          <div class="form-success" id="formSuccess">✅ Xabaringiz yuborildi!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= AKSIYALAR ======= -->
+  <section class="page" id="aksiyalar">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">🔥 Chegirmalar</div>
+        <h2 class="section-title reveal">Joriy <span class="highlight">Aksiyalar</span></h2>
+        <p class="section-sub reveal">Vaqtli takliflar — tez foydalaning!</p>
+      </div>
+      <div class="aksiya-grid" id="aksiyaGrid">
+        <div class="aksiya-card reveal">
+          <div class="aksiya-badge">30% OFF</div>
+          <div class="aksiya-emoji">📚</div>
+          <h3>Haftalik Mega Sale</h3>
+          <p>Barcha aksiya kitoblarga 30% chegirma! Faqat shu hafta.</p>
+          <div class="aksiya-timer" id="timer1"></div>
+          <a href="#store" class="btn-primary" style="margin-top:1rem">Xarid qilish →</a>
+        </div>
+        <div class="aksiya-card reveal aksiya-hot">
+          <div class="aksiya-badge aksiya-badge-gold">50% OFF</div>
+          <div class="aksiya-emoji">🏆</div>
+          <h3>Bestseller Aksiya</h3>
+          <p>Eng mashhur 10 ta manga seriyasiga maxsus chegirma!</p>
+          <div class="aksiya-timer" id="timer2"></div>
+          <a href="#store" class="btn-primary" style="margin-top:1rem">Ko'rish →</a>
+        </div>
+        <div class="aksiya-card reveal">
+          <div class="aksiya-badge aksiya-badge-green">2+1</div>
+          <div class="aksiya-emoji">🎁</div>
+          <h3>Ikki olsang — biri bepul</h3>
+          <p>Har 2 ta kitob xaridida 3-chi kitob mutlaqo bepul!</p>
+          <div class="aksiya-timer" id="timer3"></div>
+          <a href="#store" class="btn-primary" style="margin-top:1rem">Foydalanish →</a>
+        </div>
+        <div class="aksiya-card reveal">
+          <div class="aksiya-badge aksiya-badge-blue">YENGl</div>
+          <div class="aksiya-emoji">🚀</div>
+          <h3>Yangi Kelganlar</h3>
+          <p>Bu oy kelgan yangi manga kitoblariga 15% maxsus chegirma.</p>
+          <div class="aksiya-timer" id="timer4"></div>
+          <a href="#store" class="btn-primary" style="margin-top:1rem">Ko'rish →</a>
+        </div>
+      </div>
+      <!-- Promo spin teaser -->
+      <div class="aksiya-spin-banner reveal">
+        <div class="asb-left">
+          <div class="asb-icon">🎡</div>
+          <div class="baraban">
+            <h3>Barabanni aylantiring!</h3>
+            <p>5%dan 30%gacha chegirma yutib oling — bepul!</p>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="document.getElementById('spinFloatBtn').click()">Aylantirish →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= GALLERY ======= -->
+  <section class="page page-light" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">🖼️ Galereya</div>
+        <h2 class="section-title reveal">MangaUZ <span class="highlight">Galereya</span></h2>
+        <p class="section-sub reveal">Do'konimiz va mahsulotlarimizdan ko'rinishlar</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-card reveal gc-big" style="background:linear-gradient(135deg,#1a1a2e,#3a3a7e)">
+          <div class="gc-overlay">
+            <div class="gc-label">Do'kon ichidan</div>
+          </div>
+          <div class="gc-content"><span style="font-size:5rem">🏪</span></div>
+        </div>
+        <div class="gallery-card reveal" style="background:linear-gradient(135deg,#ff6b35,#f7931e)">
+          <div class="gc-overlay">
+            <div class="gc-label">Yangi keldi</div>
+          </div>
+          <div class="gc-content"><span style="font-size:4rem">📦</span></div>
+        </div>
+        <div class="gallery-card reveal" style="background:linear-gradient(135deg,#e91e63,#ad1457)">
+          <div class="gc-overlay">
+            <div class="gc-label">Ekskluziv</div>
+          </div>
+          <div class="gc-content"><span style="font-size:4rem">⭐</span></div>
+        </div>
+        <div class="gallery-card reveal" style="background:linear-gradient(135deg,#4caf50,#1b5e20)">
+          <div class="gc-overlay">
+            <div class="gc-label">O'zbek tilida</div>
+          </div>
+          <div class="gc-content"><span style="font-size:4rem">🇺🇿</span></div>
+        </div>
+        <div class="gallery-card reveal" style="background:linear-gradient(135deg,#9c27b0,#4a148c)">
+          <div class="gc-overlay">
+            <div class="gc-label">Janrlar</div>
+          </div>
+          <div class="gc-content"><span style="font-size:4rem">🔮</span></div>
+        </div>
+        <div class="gallery-card reveal" style="background:linear-gradient(135deg,#00bcd4,#006064)">
+          <div class="gc-overlay">
+            <div class="gc-label">Yetkazib berish</div>
+          </div>
+          <div class="gc-content"><span style="font-size:4rem">🚚</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= BLOG ======= -->
+  <section class="page" id="blog">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">📝 Blog</div>
+        <h2 class="section-title reveal">Manga <span class="highlight">Yangiliklari</span></h2>
+        <p class="section-sub reveal">Manga dunyosidagi so'nggi voqealar</p>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card reveal">
+          <div class="bc-cover" style="background:linear-gradient(135deg,#ff6b35,#f7931e)"><span>⚓</span></div>
+          <div class="bc-body">
+            <div class="bc-tag">Yangilik</div>
+            <h3>One Piece 1100-bobdan oshdi!</h3>
+            <p>Eiichiro Oda'ning mashhur seriyasi rekord yangi bobga yetdi. O'zbek muxlislari uchun tarjima...</p>
+            <div class="bc-footer"><span class="bc-date">2025-03-15</span><a href="#" class="bc-read">O'qish →</a></div>
+          </div>
+        </div>
+        <div class="blog-card reveal">
+          <div class="bc-cover" style="background:linear-gradient(135deg,#1a1a2e,#3a3a7e)"><span>🌀</span></div>
+          <div class="bc-body">
+            <div class="bc-tag">Tahlil</div>
+            <h3>Jujutsu Kaisen finali haqida</h3>
+            <p>Gege Akutami'ning shoh asari yakuniga yetdi. Biz siz uchun batafsil tahlil yozdik...</p>
+            <div class="bc-footer"><span class="bc-date">2025-02-28</span><a href="#" class="bc-read">O'qish →</a></div>
+          </div>
+        </div>
+        <div class="blog-card reveal">
+          <div class="bc-cover" style="background:linear-gradient(135deg,#4caf50,#1b5e20)"><span>🏆</span></div>
+          <div class="bc-body">
+            <div class="bc-tag">Top 10</div>
+            <h3>2025-yil eng yaxshi mangalari</h3>
+            <p>Bu yilning eng mashhur va ko'p o'qilgan manga sarlavhalari ro'yxatini tayyorladik...</p>
+            <div class="bc-footer"><span class="bc-date">2025-01-10</span><a href="#" class="bc-read">O'qish →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PARTNERS ======= -->
+  <section class="page page-light" id="partners">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">🤝 Hamkorlar</div>
+        <h2 class="section-title reveal">Bizning <span class="highlight">Hamkorlar</span></h2>
+        <p class="section-sub reveal">Ishonchli nashriyotlar va hamkorlar</p>
+      </div>
+      <div class="partners-grid">
+        <div class="partner-card reveal">
+          <div class="pc-logo">🏢</div>
+          <div class="pc-name">Shueisha</div>
+          <div class="pc-desc">Yaponiya №1 nashriyot</div>
+        </div>
+        <div class="partner-card reveal">
+          <div class="pc-logo">📖</div>
+          <div class="pc-name">Kodansha</div>
+          <div class="pc-desc">Rasmiy litsenziya</div>
+        </div>
+        <div class="partner-card reveal">
+          <div class="pc-logo">🌸</div>
+          <div class="pc-name">Viz Media</div>
+          <div class="pc-desc">Global tarqatuvchi</div>
+        </div>
+        <div class="partner-card reveal">
+          <div class="pc-logo">⚡</div>
+          <div class="pc-name">Dark Horse</div>
+          <div class="pc-desc">Amerika bozori</div>
+        </div>
+        <div class="partner-card reveal">
+          <div class="pc-logo">🎌</div>
+          <div class="pc-name">Kadokawa</div>
+          <div class="pc-desc">Light novel va manga</div>
+        </div>
+        <div class="partner-card reveal">
+          <div class="pc-logo">📚</div>
+          <div class="pc-name">Square Enix</div>
+          <div class="pc-desc">Premium sarlavhalar</div>
+        </div>
+      </div>
+      <div class="partner-cta reveal">
+        <h3>Hamkor bo'lmoqchimisiz?</h3>
+        <p>Biz bilan bog'laning va birgalikda manga madaniyatini rivojlantiring!</p>
+        <a href="#contact" class="btn-primary">Aloqa →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= LOCATION ======= -->
+  <section class="page" id="location">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag reveal">📍 Lokatsiya</div>
+        <h2 class="section-title reveal">Bizni <span class="highlight">Toping</span></h2>
+        <p class="section-sub reveal">Do'konimiz manzili va ish vaqti</p>
+      </div>
+      <div class="location-grid">
+        <div class="location-info">
+          <div class="loc-card reveal">
+            <div class="loc-icon">🏪</div>
+            <div>
+              <h4>Asosiy Do'kon</h4>
+              <p>Toshkent sh., Chilonzor tumani,<br />Bunyodkor ko'chasi, 12-uy</p>
+            </div>
+          </div>
+          <div class="loc-card reveal">
+            <div class="loc-icon">🕐</div>
+            <div>
+              <h4>Ish vaqti</h4>
+              <p>Dushanba – Shanba: 9:00 – 21:00<br />Yakshanba: 10:00 – 19:00</p>
+            </div>
+          </div>
+          <div class="loc-card reveal">
+            <div class="loc-icon">🚇</div>
+            <div>
+              <h4>Qanday borish</h4>
+              <p>Metro: Chilonzor bekati (5 daqiqa)<br />Avtobus: 11, 23, 45, 67</p>
+            </div>
+          </div>
+          <div class="loc-card reveal">
+            <div class="loc-icon">🅿️</div>
+            <div>
+              <h4>Avtoturargoh</h4>
+              <p>Do'kon oldida bepul parkovka<br />20 ta o'rin mavjud</p>
+            </div>
+          </div>
+        </div>
+        <div class="location-map reveal">
+          <div class="map-placeholder">
+            <div class="map-pin">📍</div>
+            <div class="map-label">MangaUZ Do'koni</div>
+            <div class="map-addr">Bunyodkor ko'chasi, 12</div>
+            <a href="https://maps.google.com" target="_blank" class="btn-primary" style="margin-top:1.2rem">Google Maps
+              →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WISHLIST PANEL ======= -->
+  <div class="wishlist-panel" id="wishlistPanel">
+    <div class="cart-inner">
+      <div class="cart-header">
+        <h3>❤️ Sevimlilar</h3><button class="modal-close" id="wishlistClose">✕</button>
+      </div>
+      <div class="cart-items" id="wishlistItems">
+        <div class="cart-empty">❤️ Sevimlilar bo'sh</div>
+      </div>
+      <div class="cart-footer" id="wishlistFooter" style="display:none">
+        <button class="btn-primary btn-full" id="wishlistToCart">🛒 Hammasini savatchaga</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= PAGE 8: FOOTER ======= -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-jp">マンガ</span><span class="logo-uz">MangaUZ</span></div>
+        <p>O'zbekistondagi eng katta manga do'koni. Sevimli manga kitoblaringizni biz orqali toping!</p>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <h4>Sahifalar</h4><a href="#home">Bosh sahifa</a><a href="#about">Biz haqimizda</a><a
+            href="#catalog">Katalog</a><a href="#store">Do'kon</a>
+        </div>
+        <div class="fl-col">
+          <h4>Yordam</h4><a href="#contact">Aloqa</a><a href="#">FAQ</a><a href="#">Yetkazib berish</a><a
+            href="#">Qaytarish</a>
+        </div>
+        <div class="fl-col">
+          <h4>Ijtimoiy</h4><a href="#">Telegram</a><a href="#">Instagram</a><a href="#">YouTube</a><a
+            href="#">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 MangaUZ. Barcha huquqlar himoyalangan.</p>
+      <div style="display:flex;gap:.8rem;align-items:center">
+        <p>❤️ Manga sevuvchilar uchun yaratildi</p>
+        <button class="admin-open-btn" id="adminOpenBtn">🔐 Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART PANEL ===== -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-inner">
+      <div class="cart-header">
+        <h3>🛒 Savatcha</h3><button class="modal-close" id="cartClose">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <div class="cart-empty">🛒 Savatcha bo'sh</div>
+      </div>
+      <div class="cart-footer" id="cartFooter" style="display:none">
+        <div class="cart-total">Jami: <span id="cartTotal">0</span> so'm</div>
+        <button class="btn-primary btn-full" id="checkoutBtn">📦 Buyurtma berish</button>
+      </div>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- ===== AUTH MODAL ===== -->
+  <div class="modal-overlay" id="authOverlay"></div>
+  <div class="auth-modal" id="authModal">
+    <div class="auth-modal-head">
+      <button class="auth-modal-close" id="authModalClose">✕</button>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" data-tab="login">Kirish</div>
+      <div class="auth-tab" data-tab="register">Ro'yxatdan o'tish</div>
+    </div>
+    <div class="auth-body">
+      <div class="auth-logo"><span class="logo-jp">マンガ</span><span class="logo-uz">MangaUZ</span></div>
+
+      <!-- LOGIN -->
+      <div id="loginForm">
+        <div class="auth-title">Xush kelibsiz! 👋</div>
+        <div class="auth-sub">Hisobingizga kiring</div>
+        <div class="auth-error" id="loginError"></div>
+        <div class="auth-form">
+          <div><label class="auth-label">Email</label><input type="email" id="li-email" class="form-input"
+              placeholder="email@gmail.com" /></div>
+          <div><label class="auth-label">Parol</label>
+            <div style="position:relative">
+              <input type="password" id="li-pass" class="form-input" placeholder="Parolingiz" />
+              <button type="button" class="pass-eye" onclick="togglePass('li-pass',this)">👁</button>
+            </div>
+          </div>
+          <label class="remember-me"><input type="checkbox" id="li-remember" /> <span>Meni eslab qol</span></label>
+          <button class="btn-primary btn-full" id="loginBtn">Kirish →</button>
+        </div>
+        <div class="auth-footer">Hisobingiz yo'qmi? <span onclick="switchTab('register')">Ro'yxatdan o'ting</span></div>
+      </div>
+
+      <!-- REGISTER -->
+      <div id="registerForm" style="display:none">
+        <div class="auth-title">Hisob yaratish 🎉</div>
+        <div class="auth-sub">Bir daqiqada ro'yxatdan o'ting</div>
+        <div class="auth-error" id="regError"></div>
+        <div class="auth-form">
+          <div class="form-row">
+            <div><label class="auth-label">Ism</label><input type="text" id="re-name" class="form-input"
+                placeholder="Ismi" /></div>
+            <div><label class="auth-label">Familiya</label><input type="text" id="re-surname" class="form-input"
+                placeholder="Familiyasi" /></div>
+          </div>
+          <div><label class="auth-label">Email</label><input type="email" id="re-email" class="form-input"
+              placeholder="email@gmail.com" /></div>
+          <div><label class="auth-label">Telefon</label><input type="tel" id="re-phone" class="form-input"
+              placeholder="+998 90 000 00 00" /></div>
+          <div><label class="auth-label">Parol</label>
+            <div style="position:relative">
+              <input type="password" id="re-pass" class="form-input" placeholder="Kamida 6 ta belgi" />
+              <button type="button" class="pass-eye" onclick="togglePass('re-pass',this)">👁</button>
+            </div>
+          </div>
+          <div class="pass-strength" id="passStrength">
+            <div class="ps-bar">
+              <div class="ps-fill" id="psFill"></div>
+            </div><span id="psLabel"></span>
+          </div>
+          <div><label class="auth-label">Parolni tasdiqlang</label><input type="password" id="re-pass2"
+              class="form-input" placeholder="Parolni qayta kiriting" /></div>
+          <button class="btn-primary btn-full" id="registerBtn">Hisob yaratish →</button>
+        </div>
+        <div class="auth-footer">Hisobingiz bormi? <span onclick="switchTab('login')">Kiring</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== KABINET PANEL ===== -->
+  <div class="modal-overlay" id="kabinetOverlay"></div>
+  <div class="kabinet-panel" id="kabinetPanel">
+    <div class="kab-header">
+      <div class="kab-user">
+        <div class="kab-avatar" id="kabAvatar">?</div>
+        <div>
+          <div class="kab-name" id="kabName">—</div>
+          <div class="kab-email" id="kabEmail">—</div>
+          <div class="kab-member">🌟 <span id="kabMember">Oddiy a'zo</span></div>
+        </div>
+      </div>
+      <div class="kab-stats">
+        <div class="kab-stat">
+          <div class="kab-stat-num" id="ksOrders">0</div>
+          <div class="kab-stat-lbl">Buyurtma</div>
+        </div>
+        <div class="kab-stat">
+          <div class="kab-stat-num" id="ksWishlist">0</div>
+          <div class="kab-stat-lbl">Sevimli</div>
+        </div>
+        <div class="kab-stat">
+          <div class="kab-stat-num" id="ksSpent">0</div>
+          <div class="kab-stat-lbl">so'm sarflandi</div>
+        </div>
+      </div>
+    </div>
+    <div class="kab-nav">
+      <button class="kab-nav-btn active" data-kab="orders">📦 Buyurtmalar</button>
+      <button class="kab-nav-btn" data-kab="wishlist">❤️ Sevimlilar</button>
+      <button class="kab-nav-btn" data-kab="profile">👤 Profil</button>
+      <button class="kab-nav-btn" data-kab="settings">⚙️ Sozlamalar</button>
+    </div>
+    <div class="kab-body">
+      <!-- ORDERS TAB -->
+      <div class="kab-tab" id="kab-orders">
+        <div class="kab-orders-filter">
+          <button class="kof-btn active" data-kof="all">Barchasi</button>
+          <button class="kof-btn" data-kof="pending">⏳ Jarayonda</button>
+          <button class="kof-btn" data-kof="confirmed">🟢 Tasdiqlandi</button>
+          <button class="kof-btn" data-kof="delivered">✅ Yetkazildi</button>
+        </div>
+        <div id="kabOrdersList"></div>
+      </div>
+      <!-- WISHLIST TAB -->
+      <div class="kab-tab" id="kab-wishlist" style="display:none">
+        <div class="wishlist-grid" id="kabWishlistGrid"></div>
+      </div>
+      <!-- PROFILE TAB -->
+      <div class="kab-tab" id="kab-profile" style="display:none">
+        <div class="kab-profile-form">
+          <h3>👤 Shaxsiy ma'lumotlar</h3>
+          <div class="form-row">
+            <div><label class="auth-label">Ism</label><input type="text" id="pf-name" class="form-input" /></div>
+            <div><label class="auth-label">Familiya</label><input type="text" id="pf-surname" class="form-input" />
+            </div>
+          </div>
+          <div><label class="auth-label">Email</label><input type="email" id="pf-email" class="form-input" readonly
+              style="opacity:.5" /></div>
+          <div><label class="auth-label">Telefon</label><input type="tel" id="pf-phone" class="form-input" /></div>
+          <div><label class="auth-label">Manzil</label><input type="text" id="pf-address" class="form-input"
+              placeholder="Yetkazib berish manzili" /></div>
+          <button class="btn-primary" id="saveProfileBtn">💾 Saqlash</button>
+          <div class="form-success" id="profileSuccess" style="display:none">✅ Profil yangilandi!</div>
+          <div style="margin-top:1.5rem;border-top:1px solid rgba(255,255,255,.07);padding-top:1.5rem">
+            <h3>🔒 Parolni o'zgartirish</h3>
+            <div style="margin-top:.8rem;display:flex;flex-direction:column;gap:.7rem">
+              <input type="password" id="pf-old-pass" class="form-input" placeholder="Eski parol" />
+              <input type="password" id="pf-new-pass" class="form-input" placeholder="Yangi parol" />
+              <input type="password" id="pf-new-pass2" class="form-input" placeholder="Yangi parolni tasdiqlang" />
+              <button class="btn-ghost" id="changePassBtn">Parolni o'zgartirish</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- SETTINGS TAB -->
+      <div class="kab-tab" id="kab-settings" style="display:none">
+        <div class="kab-settings">
+          <h3 style="margin-bottom:.5rem;font-size:1rem;color:rgba(245,245,248,.6)">Bildirishnomalar</h3>
+          <div class="kab-setting-row">
+            <div class="ksr-info">
+              <h4>📧 Email bildirishnoma</h4>
+              <p>Yangi aksiyalar va buyurtmalar haqida</p>
+            </div>
+            <button class="toggle-sw on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="kab-setting-row">
+            <div class="ksr-info">
+              <h4>📱 SMS bildirishnoma</h4>
+              <p>Buyurtma holati o'zgarganda</p>
+            </div>
+            <button class="toggle-sw on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="kab-setting-row">
+            <div class="ksr-info">
+              <h4>🔔 Aksiya xabarlari</h4>
+              <p>Chegirma va yangi kitoblar</p>
+            </div>
+            <button class="toggle-sw" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <h3 style="margin:1rem 0 .5rem;font-size:1rem;color:rgba(245,245,248,.6)">Xavfsizlik</h3>
+          <div class="kab-setting-row">
+            <div class="ksr-info">
+              <h4>🔐 Ikki bosqichli tasdiqlash</h4>
+              <p>SMS orqali login tasdiqlash</p>
+            </div>
+            <button class="toggle-sw" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <div class="kab-setting-row">
+            <div class="ksr-info">
+              <h4>📍 Manzilni saqlash</h4>
+              <p>Keyingi buyurtmalarda avtomatik to'ldirish</p>
+            </div>
+            <button class="toggle-sw on" onclick="this.classList.toggle('on')"></button>
+          </div>
+          <h3 style="margin:1rem 0 .5rem;font-size:1rem;color:rgba(245,245,248,.6)">Hisob</h3>
+          <button class="kab-logout-btn" id="logoutBtn">🚪 Hisobdan chiqish</button>
+          <button class="btn-danger" style="width:100%;margin-top:.7rem;padding:12px;border-radius:10px"
+            id="deleteAccountBtn">🗑️ Hisobni o'chirish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== GENRE MODAL ===== -->
+  <div class="modal-overlay" id="genreOverlay"></div>
+  <div class="genre-modal" id="genreModal">
+    <div class="gm-header">
+      <div class="gm-title-wrap"><span id="gmIcon"></span>
+        <h2 id="gmTitle"></h2>
+      </div>
+      <button class="modal-close" id="genreClose">✕</button>
+    </div>
+    <p id="gmDesc" class="gm-desc"></p>
+    <div class="gm-products" id="gmProducts"></div>
+  </div>
+
+  <!-- ===== ORDER MODAL ===== -->
+  <div class="modal-overlay" id="orderOverlay"></div>
+  <div class="order-modal" id="orderModal">
+    <div class="om-header">
+      <h2>📦 Buyurtma berish</h2><button class="modal-close" id="orderClose">✕</button>
+    </div>
+    <div class="om-scroll">
+      <div id="omItems"></div>
+      <div class="om-total">Umumiy: <strong><span id="omTotal"></span> so'm</strong></div>
+      <div class="om-form">
+        <h3>📋 Yetkazib berish ma'lumotlari</h3>
+        <div class="form-row">
+          <div class="form-group"><input type="text" id="om-name" placeholder="To'liq ismingiz *" class="form-input" />
+          </div>
+          <div class="form-group"><input type="tel" id="om-phone" placeholder="+998 XX XXX XX XX *"
+              class="form-input" /></div>
+        </div>
+        <div class="form-group"><input type="text" id="om-address" placeholder="Yetkazib berish manzili *"
+            class="form-input" /></div>
+        <h3>💳 To'lov usuli</h3>
+        <div class="payment-methods">
+          <label class="pay-opt"><input type="radio" name="pay" value="Payme" checked /><span>💚 Payme</span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Click" /><span>🔵 Click</span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Uzcard" /><span>🟠 Uzcard</span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Humo" /><span>🟣 Humo</span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Naqd pul" /><span>💵 Naqd</span></label>
+          <label class="pay-opt"><input type="radio" name="pay" value="Crypto" /><span>🪙 Crypto</span></label>
+        </div>
+        <!-- PROMO CODE -->
+        <h3>🏷️ Promokod (ixtiyoriy)</h3>
+        <div class="promo-row">
+          <input type="text" id="om-promo" class="promo-input" placeholder="Masalan: MANGA15" />
+          <button class="promo-apply-btn" id="promoApplyBtn">Qo'llash</button>
+        </div>
+        <div class="promo-status" id="promoStatus"></div>
+        <div class="promo-saving" id="promoSaving"></div>
+        <button class="btn-primary btn-full" id="confirmOrderBtn" style="margin-top:1.5rem">✅ Buyurtmani
+          tasdiqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <div class="modal-overlay" id="successOverlay"></div>
+  <div class="success-modal" id="successModal">
+    <div class="sm-confetti" id="smConfetti"></div>
+    <div class="sm-icon">🎉</div>
+    <h2>Buyurtma qabul qilindi!</h2>
+    <p>Operatorimiz <strong>30 daqiqa</strong> ichida siz bilan bog'lanadi.</p>
+    <div class="sm-order-id">Buyurtma №: <strong id="smOrderId"></strong></div>
+    <button class="btn-primary" id="smCloseBtn">🏠 Davom etish</button>
+  </div>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <div class="modal-overlay" id="adminOverlay"></div>
+  <div class="admin-panel" id="adminPanel">
+    <div class="admin-header">
+      <div class="admin-title"><span>🔐</span>
+        <div>
+          <h2>Admin Panel</h2><small>MangaUZ boshqaruvi</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:.7rem;align-items:center">
+        <button class="btn-danger" id="adminClearBtn">🗑️ Barchasini o'chir</button>
+        <button class="modal-close" id="adminClose">✕</button>
+      </div>
+    </div>
+    <div class="admin-stats">
+      <div class="as-card">
+        <div class="as-num" id="aStatAll">0</div>
+        <div class="as-lbl">Jami</div>
+      </div>
+      <div class="as-card pending">
+        <div class="as-num" id="aStatPending">0</div>
+        <div class="as-lbl">⏳ Kutilmoqda</div>
+      </div>
+      <div class="as-card confirmed">
+        <div class="as-num" id="aStatConfirmed">0</div>
+        <div class="as-lbl">✅ Tasdiqlandi</div>
+      </div>
+      <div class="as-card delivered">
+        <div class="as-num" id="aStatDelivered">0</div>
+        <div class="as-lbl">📦 Yetkazildi</div>
+      </div>
+      <div class="as-card revenue">
+        <div class="as-num" id="aStatRevenue">0</div>
+        <div class="as-lbl">💰 Daromad</div>
+      </div>
+    </div>
+    <div class="admin-filters">
+      <button class="admin-filter active" data-status="all">Barchasi</button>
+      <button class="admin-filter" data-status="pending">⏳ Kutilmoqda</button>
+      <button class="admin-filter" data-status="confirmed">🟢 Tasdiqlandi</button>
+      <button class="admin-filter" data-status="delivered">✅ Yetkazildi</button>
+    </div>
+    <div class="admin-orders-list" id="adminOrdersList">
+      <div class="admin-empty">📭 Hozircha buyurtma yo'q</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- SPIN FLOAT BTN -->
+  <button class="spin-float-btn" id="spinFloatBtn" title="Chegirma yutib oling!">
+    <span class="sfb-icon">🎡</span><span class="sfb-text">Chegirma!</span>
+  </button>
+
+  <!-- SPIN MODAL -->
+  <div class="modal-overlay" id="spinOverlay"></div>
+  <div class="spin-modal" id="spinModal">
+    <div class="spin-modal-head">
+      <div class="spin-header">
+        <div class="spin-title">🎡 Baxtingizni sinab ko'ring!</div>
+        <div class="spin-sub">Aylantiring va chegirma yutib oling</div>
+      </div>
+      <button class="spin-close-btn" id="spinClose">✕</button>
+    </div>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">▼</div>
+      <canvas id="wheelCanvas" width="220" height="220"></canvas>
+    </div>
+    <button class="btn-spin" id="spinBtn">🎰 Aylantirish!</button>
+    <div class="spin-note" id="spinNote">Kuniga 1 marta spin qilish mumkin</div>
+    <div class="spin-result" id="spinResult" style="display:none">
+      <div class="sr-emoji" id="srEmoji">🎉</div>
+      <div class="sr-title" id="srTitle">Tabriklaymiz!</div>
+      <div class="sr-code-wrap">
+        <div class="sr-label">Sizning promokodingiz:</div>
+        <div class="sr-code-box">
+          <span class="sr-code" id="srCode">—</span>
+          <button class="sr-copy-btn" id="srCopyBtn">📋 Nusxa</button>
+        </div>
+        <div class="sr-discount" id="srDiscount"></div>
+      </div>
+      <div class="sr-hint">Buyurtma berishda "Promokod" maydoniga kiriting</div>
+      <button class="btn-primary btn-full" id="srShopBtn" style="margin-top:.8rem">🛒 Do'konga o'tish</button>
+    </div>
+  </div>
+
+  <script>
+    window.onerror = function (msg, src, line, col, err) {
+      console.error("JS xato:", msg, "qator:", line, err);
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+
+</html>
